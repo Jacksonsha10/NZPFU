@@ -1,0 +1,338 @@
+/* --------------------
+   Base / Reset
+-------------------- */
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  line-height: 1.5;
+  background: #ffffff;
+  color: #111;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+/* --------------------
+   Layout helpers
+-------------------- */
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 1.5rem;
+}
+
+/* --------------------
+   Header
+-------------------- */
+
+.site-header {
+  position: absolute;
+  top: 0;
+  width: 100%;
+  z-index: 10;
+}
+
+.site-header .container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.logo {
+  font-weight: bold;
+  color: white;
+}
+
+.main-nav a {
+  margin-left: 1.5rem;
+  color: white;
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.main-nav a:hover {
+  text-decoration: underline;
+}
+
+/* --------------------
+   Hero section
+-------------------- */
+
+.hero {
+  position: relative;
+  height: 90vh;
+  background: url("images/whatever.jpg") center / cover no-repeat;
+  overflow: hidden; /* IMPORTANT */
+  z-index: 1;
+}
+
+.hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.55);
+  color: white;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+
+  padding: 3rem;
+}
+
+.hero-overlay h1 {
+  font-size: clamp(2.5rem, 5vw, 4rem);
+  margin: 0;
+}
+
+.hero-overlay p {
+  font-size: 1.25rem;
+  margin: 1rem 0;
+  max-width: 600px;
+}
+
+.btn-primary {
+  display: inline-block;
+  background: #ffd200;
+  color: #000;
+  padding: 1rem 2rem;
+  font-weight: bold;
+  text-decoration: none;
+  width: fit-content;
+}
+
+.btn-primary:hover {
+  background: #e6bd00;
+}
+
+/* --------------------
+   Quick links (FIXED)
+-------------------- */
+
+.quick-links {
+  position: relative;
+  z-index: 5; /* ABOVE hero overlay */
+  margin-top: -4rem; /* overlap hero bottom */
+
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1rem;
+
+  padding: 0 1.5rem 2rem;
+}
+
+.quick-link {
+  background: #111;
+  color: white;
+  text-decoration: none;
+  padding: 2rem;
+  text-align: center;
+  font-size: 1.1rem;
+  font-weight: 500;
+  border-radius: 4px;
+}
+
+.quick-link:hover {
+  background: #000;
+}
+
+/* --------------------
+   Featured cards
+-------------------- */
+
+.featured {
+  margin-top: 4rem;
+
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 2rem;
+}
+
+.card {
+  background: #f6f6f6;
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.card h2 {
+  margin-top: 0.5rem;
+}
+
+.card h3 {
+  margin: 1rem;
+}
+
+.card p {
+  margin: 0 1rem 1.5rem;
+  color: #444;
+}
+
+/* --------------------
+   Footer
+-------------------- */
+
+.site-footer {
+  margin-top: 4rem;
+  padding: 2rem;
+  background: #111;
+  color: white;
+  text-align: center;
+}
+
+/* --------------------
+   Responsive tweaks
+-------------------- */
+
+@media (max-width: 768px) {
+  .hero-overlay {
+    padding: 2rem;
+  }
+
+  .main-nav {
+    display: none;
+  }
+
+  .quick-links {
+    margin-top: 2rem; /* no overlap on mobile */
+  }
+}
+/* --------------------
+   Contact page
+-------------------- */
+
+.contact-hero {
+  height: 40vh;
+  background: url("images/hero.jpg") center / cover no-repeat;
+  position: relative;
+}
+
+.contact-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.6);
+  color: white;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+
+  padding: 3rem;
+}
+
+.contact-overlay h1 {
+  font-size: clamp(2.5rem, 5vw, 3.5rem);
+  margin: 0;
+}
+
+.contact-overlay p {
+  font-size: 1.2rem;
+  max-width: 600px;
+}
+
+.contact-section {
+  margin-top: 3rem;
+}
+
+.contact-card {
+  background: #ffffff;
+  border-radius: 8px;
+  padding: 2.5rem;
+  max-width: 700px;
+  margin: 0 auto;
+
+  box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+}
+
+.contact-card h2 {
+  margin-top: 0;
+}
+
+.contact-desc {
+  color: #444;
+  margin-bottom: 2rem;
+}
+
+/* form */
+
+.contact-form {
+  display: grid;
+  gap: 1.5rem;
+}
+
+.contact-form label {
+  display: flex;
+  flex-direction: column;
+  font-weight: 500;
+  font-size: 0.95rem;
+}
+
+.contact-form input,
+.contact-form select,
+.contact-form textarea {
+  margin-top: 0.5rem;
+  padding: 0.75rem;
+  font-size: 1rem;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+}
+
+.contact-form input:focus,
+.contact-form select:focus,
+.contact-form textarea:focus {
+  outline: none;
+  border-color: #111;
+}
+
+/* divider */
+
+.contact-divider {
+  margin: 2.5rem 0;
+  text-align: center;
+  position: relative;
+}
+
+.contact-divider::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: 1px;
+  background: #ddd;
+}
+
+.contact-divider span {
+  background: white;
+  padding: 0 1rem;
+  position: relative;
+  font-weight: 600;
+}
+
+/* direct links */
+
+.direct-contacts {
+  display: grid;
+  gap: 1rem;
+}
+
+.direct-contacts a {
+  display: block;
+  padding: 1rem;
+  text-align: center;
+  background: #111;
+  color: white;
+  text-decoration: none;
+  border-radius: 4px;
+}
+
+.direct-contacts a:hover {
+  background: #000;
+}
+

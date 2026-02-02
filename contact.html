@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en-NZ">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Contact Us | NZPFU</title>
+
+  <link rel="stylesheet" href="styles.css">
+</head>
+
+<script>
+document.querySelector(".contact-form").addEventListener("submit", async (e) => {
+  e.preventDefault();
+
+  const res = await fetch("https://YOUR_BACKEND_URL/contact", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({
+      name: name.value,
+      target: target.value,
+      message: message.value
+    })
+  });
+
+  if (res.ok) {
+    alert("Message sent successfully");
+    e.target.reset();
+  } else {
+    alert("Failed to send message");
+  }
+});
+</script>
+
+<body>
+
+<header class="site-header">
+  <div class="container">
+    <div class="logo">NZPFU</div>
+    <nav class="main-nav">
+      <a href="index.html">HOME</a>
+      <a href="strike.html">STRIKE</a>
+      <a href="represent.html">REPRESENTATIVES</a>
+      <a href="contact.html">CONTACT</a>
+    </nav>
+  </div>
+</header>
+
+<section class="contact-hero">
+  <div class="contact-overlay">
+    <h1>Contact Us</h1>
+    <p>Get in touch with the NZ Professional Firefighters Union</p>
+  </div>
+</section>
+
+<section class="container contact-section">
+
+  <div class="contact-card">
+
+    <h2>Send a Message</h2>
+    <p class="contact-desc">
+      Use the form below to contact one of our representatives directly.
+    </p>
+
+    <form class="contact-form">
+      <label>
+        Your Name
+        <input type="text" placeholder="Discord username | User ID" required>
+      </label>
+
+      <label>
+        Who are you contacting?
+        <select required>
+          <option value="">Select a representative</option>
+          <option>SFF Craig Blippy - President</option>
+          <option>QFF Tony Fraser - Vice President</option>
+        </select>
+      </label>
+
+      <label>
+        Message
+        <textarea rows="5" placeholder="Write your message here..." required></textarea>
+      </label>
+
+      <button type="submit" class="btn-primary">Send Message</button>
+    </form>
+
+    <div class="contact-divider">
+      <span>OR</span>
+    </div>
+
+    <div class="direct-contacts">
+      <a href="https://discord.com/users/852038577210785793" target="_blank">
+        Contact SFF Craig Blippy - President Directly
+      </a>
+      <a href="https://discord.com/users/1062503240245182484" target="_blank">
+        Contact QFF Tony Fraser - Vice President Directly
+      </a>
+    </div>
+
+  </div>
+
+</section>
+
+<footer class="site-footer">
+  <p>© bigkdux 2026</p>
+</footer>
+
+</body>
+</html>
